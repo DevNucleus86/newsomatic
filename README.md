@@ -1,6 +1,5 @@
 # Newsomatic
 
-![Newsomatic](https://stuartduncan.ca/newsomaticBanner.jpg)
 
 The Newsomatic is a prototype that is designed to explore the changing physicality of news consumption and the lack of user agency in algorithmic digital journalism distribution through the development of an audio-based digital news device. Created using a single board computer, a custom enclosure, and by embracing physical computing approaches, a prototype of a digital audio device was created that allows for users to control the content of an audio-based news bulletin using tactile knobs and buttons. 
 
@@ -11,8 +10,6 @@ A custom laser cut case was created for this project, which was used to house th
 The programming for this project was done using the Python programming language. Three Python scripts were created for this project, and serve as the functional brain of the Newsomatic: 1) the article grabber (readRSS.py), 2) the article summarizer (summarize.py) and 3) the newscast creator (createNews.py).  
 
 The article grabber script reads news article website addresses from user defined RSS feeds, scrapes the article information and stores that information in a MySQL database. The article summarizer script uses the Transformers Python library to automatically create a summary of those articles, and stores that summary in a database on the Pi. Finally, the newscast creator script senses when the button is pressed, reads the values of the knobs, and creates a text radio script based on those values. Each knob is dedicated to one subject matter, in the case of my example: Canada, world, business, sports and politics. If you turn a knob clockwise, you will get more of that subject in your news bulletin. The text script is converted to an audio newscast using either Google Cloud Text-to-Speech or the pyttsx3 Python library and played over a speaker connected to the Pi. More details on the scripts included in this repository are available below. 
-
-*For more background on this project, watch a [YouTube video](https://youtu.be/9qo_R_hOarE) which further explains how the Newsomatic works. Also [watch a simple demo](https://youtu.be/81uKX2uwyas) of the Newsomatic in action.*
 
 ## Physical Requirements: 
 
@@ -41,13 +38,7 @@ For this project I used five 3-pin linear rotary potentiometers, with varying re
 
 Any button that allows you to connect an input and ground to it should be fine for this project. I first used a [small button](https://www.pishop.ca/product/tactile-button-switch-6mm-20-pack/) that included with many electronics kits  but I found this style of button challenging to properly mount to my case, and switched to an [“arcade style” button](https://www.amazon.ca/gp/product/B07FKB6648) which worked far better. 
 
-### Connections
 
-This prototype is reliant on MCP3008 to convert the analog signals from the potentiometers to digital signals that can be read by the Pi. This great tutorial and video from [Robotica DIY](https://roboticadiy.com/potentiometer-analog-input-for-the-raspberry-pi-4/), outlines how to connect the potentiometers to the Pi. 
-
-In broad strokes, using Dupont female to male connectors, you connect pins 9 to 16 on the MCP3008 to specific GPIO pins on the Pi. Each pin 1 to 8, on the MCP3008 acts as an analog input reading in values from the potentiometers. One pin on the potentiometer is connected to ground, the middle pin is connected to an input channel of the MCP3008 and the other pin is connected to the 3v3 power from the Pi. 
-
-For the button, one pin of the button is connected to a general GPIO pin (in my case GPIO 4) and the other pin is connected to ground. The Raspberry Pi site has a [simple tutorial](https://projects.raspberrypi.org/en/projects/physical-computing/5)that further explains this process.
 
 ### Configuring MySQL (and optionally Apache and PHP)
 
